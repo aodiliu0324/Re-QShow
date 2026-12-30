@@ -1,6 +1,12 @@
 name: Build Re-QShow
 on:
   workflow_dispatch:
+    inputs:
+      apple_runner:
+        description: Apple Silicon host
+        type: choice
+        options: [macos-26, macos-15]
+        default: macos-26
 permissions:
   contents: read
 jobs:
@@ -11,7 +17,7 @@ jobs:
         include:
           - os: windows-latest
             arch: x64
-          - os: macos-15
+          - os: ${{ inputs.apple_runner }}
             arch: arm64
           - os: macos-15-intel
             arch: x64
