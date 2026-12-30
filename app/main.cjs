@@ -1,21 +1,48 @@
 'use strict'
-const {app,BrowserWindow,ipcMain,Menu,Tray,screen,nativeImage}=require('electron')
+const {app,dialog,BrowserWindow,ipcMain,Menu,Tray,screen,nativeImage}=require('electron')
 const fs=require('node:fs'), path=require('node:path')
-const rows=require('./catalog.json'), model=require('./model.js')(rows)
+const mac=process.platform==='darwin'
 const test=process.argv.includes('--qs-check')
 app.setName('Re-QShow')
-app.setAppUserModelId('io.github.aodiliu0324.ReQShow')
+if(!mac)app.setAppUserModelId('io.github.aodiliu0324.ReQShow')
 if(test) app.setPath('userData',fs.mkdtempSync(path.join(app.getPath('temp'),'qs-check-')))
 else app.setPath('userData',path.join(app.getPath('appData'),'Re-QShow'))
-const data=path.join(app.getPath('userData'),'closet.json')
-const icon=path.join(__dirname,'star.ico')
+const home=app.getPath('userData')
+const libFile=path.join(home,'library.json')
+const useStarter=path.join(home,'starter.flag')
+const bundled=path.join(__dirname,'catalog.json')
+const external=!fs.existsSync(useStarter)&&fs.existsSync(libFile)
+const starter=!external&&(fs.existsSync(useStarter)||!fs.existsSync(bundled))
+const rows=starter?require('./starter.cjs')():JSON.parse(fs.readFileSync(external?libFile:bundled,'utf8'))
+const model=require('./model.js')(rows)
+const data=path.join(home,starter?'starter-closet.json':'closet.json')
+const icon=path.join(__dirname,mac?'star.png':'star.ico')
+async function switchLibrary(reset){
+  const folder=reset?null:await dialog.showOpenDialog(ward,{title:'选择包含 assets 和 src 的 QQ Show 2000 目录',properties:['openDirectory']})
+  if(!reset&&folder.canceled)return
+  try{
+    const list=reset?null:require('./library.cjs')(folder.filePaths[0])
+    const confirm=await dialog.showMessageBox(ward,{type:'question',message:reset?'切换至原创衣橱？':'导入 '+list.length+' 件装扮并替换本地素材库？',detail:'程序将重新启动。请先保存试穿搭配。两套衣橱分别存档。',buttons:['取消','切换并重启'],cancelId:0,defaultId:1})
+    if(confirm.response!==1)return
+    if(reset)fs.writeFileSync(useStarter,'1')
+    else{
+      fs.writeFileSync(libFile+'.tmp',JSON.stringify(list))
+      fs.renameSync(libFile+'.tmp',libFile)
+      if(fs.existsSync(useStarter))fs.unlinkSync(useStarter)
+    }
+    app.relaunch()
+    app.quit()
+  }catch(e){
+    dialog.showErrorBox('无法导入','请选择有权使用的完整素材目录，需包含 assets 和 src/data/categories.ts。请检查文件和磁盘空间。')
+  }
+}
 const defaults={look:model.initial,scale:1.5,top:true,talk:true,quiet:false,pos:null,favs:[],sets:[]}
 let state,pet,ward,tray,hidden=false,paused=false,drag=null,watch,pass=true,first=true
 const scales=[1,1.25,1.5,1.75,2,2.5,3]
 function restore(){
   const files=[data,data+'.bak']
   // Import an existing v1 profile once. Never change the old profile.
-  if(!test&&!files.some(f=>fs.existsSync(f))){
+  if(!starter&&!test&&!files.some(f=>fs.existsSync(f))){
     const legacy=path.join(app.getPath('appData'),'StarCloset','closet.json')
     files.push(legacy,legacy+'.bak')
   }
@@ -48,7 +75,7 @@ function update(){
   menus()
 }
 function createWindow(options){
-  const w=new BrowserWindow({show:false,frame:false,icon,autoHideMenuBar:true,
+  const w=new BrowserWindow({show:false,acceptFirstMouse:true,frame:false,icon,autoHideMenuBar:true,
     webPreferences:{offscreen:test,backgroundThrottling:!test,preload:path.join(__dirname,'preload.cjs'),sandbox:true,contextIsolation:true,nodeIntegration:false},
     ...options})
   w.webContents.setWindowOpenHandler(()=>({action:'deny'}))
@@ -135,6 +162,7 @@ function menu(){
 function menus(){tray?.setContextMenu(menu())}
 function watchFullscreen(){
   const bin=path.join(__dirname,'fullscreen.exe')
+  if(mac){pet.setVisibleOnAllWorkspaces(true,{visibleOnFullScreen:!state.quiet,skipTransformProcessType:true});return}
   if(!state.quiet){watch?.kill();watch=null;paused=false;syncVisibility();return}
   if(watch||!fs.existsSync(bin))return
   const proc=watch=require('node:child_process').spawn(bin,[String(process.pid)],{windowsHide:true,stdio:['ignore','pipe','ignore']})
@@ -148,7 +176,7 @@ function watchFullscreen(){
 }
 ipcMain.handle('load',e=>{
   if(![pet,ward].some(w=>w?.webContents===e.sender))throw Error('Invalid window')
-  return {rows,state,scales,auto:!test&&app.getLoginItemSettings().openAtLogin,fullscreen:fs.existsSync(path.join(__dirname,'fullscreen.exe'))}
+  return {rows,state,scales,starter,mac,auto:!test&&app.getLoginItemSettings().openAtLogin,fullscreen:mac||fs.existsSync(path.join(__dirname,'fullscreen.exe'))}
 })
 ipcMain.on('action',(e,type,v)=>{
   if(e.sender===pet?.webContents){
@@ -169,6 +197,7 @@ ipcMain.on('action',(e,type,v)=>{
   }
   if(e.sender!==ward?.webContents)return
   switch(type){
+    case 'library':if(!test)switchLibrary(v==='starter');return
     case 'close':ward.close();return
     case 'min':ward.minimize();return
     case 'apply':state.look=model.clean(v);hidden=false;syncVisibility();pet.webContents.send('gesture','new');break
@@ -190,9 +219,13 @@ ipcMain.on('action',(e,type,v)=>{
 })
 if(!test&&!app.requestSingleInstanceLock())app.quit()
 else{
+  app.on('activate',()=>{if(pet&&!test)openWard()})
   app.on('second-instance',()=>{if(pet)openWard()})
   app.on('before-quit',()=>{watch?.kill();tray?.destroy();tray=null})
   app.whenReady().then(()=>{
+    if(mac)Menu.setApplicationMenu(Menu.buildFromTemplate([
+      {role:'appMenu'},{role:'editMenu'},{role:'windowMenu'}
+    ]))
     state=restore()
     pet=createWindow({width:210,height:399,title:'Re-QShow',transparent:true,resizable:false,hasShadow:false,
       alwaysOnTop:state.top,skipTaskbar:true,focusable:false,backgroundColor:'#00000000'})
@@ -203,11 +236,14 @@ else{
     pet.loadFile(path.join(__dirname,'pet.html'))
     screen.on('display-removed',()=>place(state.scale))
     screen.on('display-metrics-changed',()=>place(state.scale))
-    tray=new Tray(nativeImage.createFromPath(icon))
-    tray.setToolTip('Re-QShow · 双击换装，右键设置')
+    const star=nativeImage.createFromPath(icon)
+    if(star.isEmpty())throw Error('Tray icon unavailable')
+    tray=new Tray(mac?star.resize({width:18,height:18}):star)
+    tray.setToolTip(mac?'Re-QShow · 点击打开菜单':'Re-QShow · 双击换装，右键设置')
     tray.on('double-click',openWard)
     menus()
     if(test){
+      if(mac)watchFullscreen()
       openWard()
       require('./check.cjs')({app,pet,ward,save,restore,state,model,screen})
     }else{

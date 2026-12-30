@@ -7,6 +7,10 @@ function createCloset(rows) {
   const byId = new Map(rows.map(i => [i.id,i]))
   const byCat = Object.fromEntries(Object.keys(labels).map(k=>[k,rows.filter(i=>i.cat===k)]))
   const initial = {hair:'hair_粉贝雷帽棕侧马尾',makeup:'makeup_天蓝眨眼',outfit:'outfit_可爱粉色外套套装',companion:'companion_小橘猫'}
+  const fallback=rows[0]?.defaults||{}
+  const original=rows[0]?.id.startsWith('local-')
+  for(const k of Object.keys(initial)) if(!byId.has(initial[k])&&byCat[k].length)initial[k]=byCat[k][0].id
+  if(original)initial.headwear=byCat.headwear[0].id
   const conflicts = {'head-set':['hair','makeup'],hair:['head-set'],makeup:['head-set'],outfit:['top','bottom'],top:['outfit'],bottom:['outfit']}
   function wear(base,id) {
     const item=byId.get(id)
@@ -36,7 +40,13 @@ function createCloset(rows) {
   }
   function layers(look) {
     const result=[]
-    function put(k,file) { if(file) result.push({k,file}) }
+    function put(k,file) {
+      if(file?.startsWith('assets/')&&file.includes('/default.')){
+        const dir=file.split('/')[1]
+        file=original?(k==='back'?byCat.hair[0].back:byCat[k][0].src):(fallback[dir]||file)
+      }
+      if(file)result.push({k,file})
+    }
     function add(k,fallback) {put(k, byId.get(look[k])?.src || fallback)}
     for(const k of ['backgrounds','background-decor','vehicle','wings']) add(k)
     if(!look['head-set']) put('back',look.hair?byId.get(look.hair)?.back:'assets/back-hair/default.gif')

@@ -10,15 +10,17 @@
     "build": "node tools/verify.cjs && python tools/build.py",
     "start": "node tools/run.cjs",
     "import": "python tools/import.py",
-    "prestart": "node tools/verify.cjs",
-    "check": "node tools/run.cjs --check"
+    "check": "node tools/run.cjs --check",
+    "package": "node tools/package.mjs"
   },
   "devDependencies": {
+    "@electron/packager": "19.1.1",
     "electron": "45.0.0"
   },
   "license": "UNLICENSED",
   "repository": {
     "type": "git",
     "url": "https://github.com/aodiliu0324/Re-QShow.git"
-  }
+  },
+  "author": "aodiliu0324"
 }

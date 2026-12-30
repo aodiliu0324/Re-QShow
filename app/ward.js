@@ -56,6 +56,21 @@ function thumb(art,item){
   for(const file of [item.back,item.src].filter(Boolean)){
     const img=node('img')
     img.draggable=false;img.alt='';img.src=file
+    if(item.src.startsWith('data:image/')&&!item.src.startsWith('data:image/svg')){
+      img.onload=()=>{
+        const c=document.createElement('canvas');c.width=140;c.height=226
+        const ctx=c.getContext('2d');ctx.drawImage(img,0,0,140,226)
+        const a=ctx.getImageData(0,0,140,226).data
+        let l=140,r=0,t=226,b=0
+        for(let p=0;p<140*226;p++)if(a[p*4+3]){
+          const u=p%140,v=Math.floor(p/140)
+          l=Math.min(l,u);r=Math.max(r,u+1);t=Math.min(t,v);b=Math.max(b,v+1)
+        }
+        if(r<=l||b<=t)return
+        const z=Math.min(88/(r-l),79/(b-t),2.7)
+        img.style.cssText='width:'+140*z+'px;height:'+226*z+'px;left:calc(50% - '+(l+r)/2*z+'px);top:calc(50% - '+(t+b)/2*z+'px)'
+      }
+    }
     img.style.width=(140*zoom)+'px'
     img.style.height=(226*zoom)+'px'
     img.style.left='calc(50% - '+((x+x2)/2*zoom)+'px)'
@@ -139,6 +154,12 @@ $('settings').onclick=async()=>{
     input.type='checkbox';input.checked=key==='auto'?latest.auto:state[key]
     toggles[key]=input;label.prepend(input);fields.append(label)
   }
+  const load=node('button','','导入本地经典素材…')
+  load.type='button';load.onclick=()=>send('library','classic');fields.append(load)
+  if(!config.starter){
+    const reset=node('button','','切换至原创衣橱')
+    reset.type='button';reset.onclick=()=>send('library','starter');fields.append(reset)
+  }
   const exit=node('button','','退出桌宠');exit.type='button';exit.onclick=()=>send('quit');fields.append(exit)
   ask('桌宠设置',fields,()=>{
     const prefs={scale:Number(scale.value)}
@@ -174,8 +195,8 @@ document.onkeydown=e=>{
   if(e.key==='Escape')send('close')
   if(e.key==='ArrowLeft')$('prev').click()
   if(e.key==='ArrowRight')$('next').click()
-  if(e.ctrlKey&&e.key==='z')$('undo').click()
-  if(e.ctrlKey&&e.key==='y')$('redo').click()
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.shiftKey)$('undo').click()
+  if((e.ctrlKey||e.metaKey)&&(e.key==='y'||(e.shiftKey&&e.key.toLowerCase()==='z')))$('redo').click()
 }
 desktop.load().then(data=>{
   config=data;model=createCloset(data.rows);state=data.state

@@ -1,5 +1,5 @@
 *{box-sizing:border-box;user-select:none}
-body{margin:0;width:100vw;height:100vh;background:linear-gradient(#43a4fa 0,#a1dcff 14%,#dbf0ff 26%,#b6e0ff);border:2px solid #1770c9;box-shadow:inset 0 0 0 1px #eefaff;display:grid;grid-template-rows:35px 56px 1fr 30px;overflow:hidden;font:14px "Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:#234c7a}
+body{margin:0;width:100vw;height:100vh;background:linear-gradient(#43a4fa 0,#a1dcff 14%,#dbf0ff 26%,#b6e0ff);border:2px solid #1770c9;box-shadow:inset 0 0 0 1px #eefaff;display:grid;grid-template-rows:35px 56px 1fr 30px;overflow:hidden;font:14px "PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:#234c7a}
 button,input,select{font:inherit;color:inherit;outline-offset:1px;outline-color:#289bf9}
 button{cursor:pointer;border:1px solid #81afd8;border-radius:5px;background:linear-gradient(#fff,#edf8ff 48%,#d2ebff 50%,#e3f4ff);box-shadow:inset 0 0 0 1px #fff9,0 1px 1px #7db6de55;padding:4px 10px;display:inline-flex;gap:6px;align-items:center;justify-content:center;white-space:nowrap}
 button:hover:not(:disabled){border-color:#ed9c26;background:linear-gradient(#fffef6,#fff7c6 48%,#ffe099 50%,#ffefbe);color:#88450e}
@@ -82,3 +82,5 @@ dialog::backdrop{background:#113c652e}
 #version:hover{text-decoration:underline}
 .attribution{line-height:1.7}
 .attribution p{margin:8px 0 0}
+
+#fields{max-height:440px;overflow:auto}
