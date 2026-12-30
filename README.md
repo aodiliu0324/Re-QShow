@@ -10,7 +10,10 @@ macOS（Apple 芯片 / Intel） · Windows x64 · v1.0.0 · Electron 45 · 本�
 
 </div>
 
-![Re-QShow 衣橱实机截图，左侧预览人物与橘猫，右侧按类别挑选套装](docs/screenshots/ward.png)
+| 下载后直接体验 · 原创衣橱 | 导入自己的素材后 · 经典衣橱 |
+| --- | --- |
+| [![公开版内置的原创套装与伙伴](docs/screenshots/starter.png)](docs/screenshots/starter.png) | [![在本地导入经典素材后的衣橱](docs/screenshots/ward.png)](docs/screenshots/ward.png) |
+| 内置 81 件装扮，覆盖 20 类 | 示例素材共 1,239 件，需另行准备 |
 
 Re-QShow 是一款可以换装的桌宠。双击人物，给她挑一顶贝雷帽、换一套衣服，再带上一只小橘猫。点「应用到桌面」，关掉衣橱，她就留在桌面上了。
 
@@ -26,9 +29,9 @@ Re-QShow 是一款可以换装的桌宠。双击人物，给她挑一顶贝雷�
 
 Mac 可在「关于本机」确认芯片。Mac 包使用 ad hoc 签名，未经 Apple Developer ID 签名或公证。Windows 包未签名。系统可能提示未知发布者或阻止启动，请先确认文件来源和 SHA-256。
 
-**公开版自带 81 件原创装扮，无需额外下载即可运行。** 下图及上方的经典衣橱截图来自本地导入版。若已有权使用 [Kay Zeng 整理的 QQ Show 2000](https://github.com/kayzeng777/qq-show) 格式的完整素材，请在「设置 → 导入本地经典素材」选择同时包含 `assets` 和 `src/data/categories.ts` 的目录，确认后自动重启。两套衣橱分开存档，可在设置中切换回原创版。再次导入会替换本地素材缓存。
+**公开版自带 81 件原创装扮，无需额外下载即可运行。** 经典衣橱截图来自本地导入版。若已有权使用 [Kay Zeng 整理的 QQ Show 2000](https://github.com/kayzeng777/qq-show) 格式的完整素材，请在「设置 → 导入本地经典素材」选择同时包含 `assets` 和 `src/data/categories.ts` 的目录，确认后自动重启。两套衣橱分开存档，可在设置中切换回原创版。再次导入会替换本地素材缓存。
 
-Mac 在菜单栏点击星星，或点击 Dock 图标打开衣橱。使用 ⌘Z 撤销、⇧⌘Z 重做。全屏隐藏针对 macOS 原生全屏空间，与 Windows 的前台窗口检测不同。macOS 数据目录为 `~/Library/Application Support/Re-QShow`，Windows 为 `%APPDATA%\Re-QShow`。原创搭配存为 `starter-closet.json`，经典搭配存为 `closet.json`，导入素材缓存为 `library.json`。
+在 Mac 上点击菜单栏星星可打开菜单，点击 Dock 图标可唤回衣橱。使用 ⌘Z 撤销、⇧⌘Z 重做。全屏隐藏针对 macOS 原生全屏空间，与 Windows 的前台窗口检测不同。macOS 数据目录为 `~/Library/Application Support/Re-QShow`，Windows 为 `%APPDATA%\Re-QShow`。原创搭配存为 `starter-closet.json`，经典搭配存为 `closet.json`，导入素材缓存为 `library.json`。
 
 ## 界面预览
 
