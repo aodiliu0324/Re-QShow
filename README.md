@@ -2,9 +2,9 @@
 
 # Re-QShow
 
-**把当年聊天窗口右侧的 QQ 秀，放到今天的 Windows 桌面上。**
+**把当年聊天窗口右侧的 QQ 秀，放到今天的桌面上。**
 
-Windows x64 · v1.0.0 · Electron 45 · 本地存档 · 离线换装
+macOS（Apple 芯片 / Intel） · Windows x64 · v1.0.0 · Electron 45 · 本地存档 · 离线换装
 
 [界面预览](#界面预览) · [快速开始](#快速开始) · [操作指南](#操作指南) · [构建与测试](#构建与测试) · [素材与版权](#素材与版权)
 
@@ -14,8 +14,21 @@ Windows x64 · v1.0.0 · Electron 45 · 本地存档 · 离线换装
 
 Re-QShow 是一款可以换装的桌宠。双击人物，给她挑一顶贝雷帽、换一套衣服，再带上一只小橘猫。点「应用到桌面」，关掉衣橱，她就留在桌面上了。
 
-> [!IMPORTANT]
-> **这是源码仓库，运行前需要本地素材。** 截图中的装扮来自 [Kay Zeng 整理的 QQ Show 2000](https://github.com/kayzeng777/qq-show)。仓库提供导入工具，不附带整套装扮、生成的分类表或含素材的下载包。请使用你有权使用的素材。详见 [NOTICE.md](NOTICE.md)。
+## 下载与安装
+
+**[前往 GitHub Releases 下载 Re-QShow](https://github.com/aodiliu0324/Re-QShow/releases)**
+
+| 平台 | 选择文件 | 安装方式 |
+| --- | --- | --- |
+| Windows x64 | `win-x64.zip` | 完整解压后运行 Re-QShow.exe |
+| Apple 芯片 Mac | `mac-arm64.dmg` | 把 Re-QShow 拖至「应用程序」再打开 |
+| Intel Mac | `mac-x64.dmg` | 把 Re-QShow 拖至「应用程序」再打开 |
+
+Mac 可在「关于本机」确认芯片。Mac 包使用 ad hoc 签名，未经 Apple Developer ID 签名或公证。Windows 包未签名。系统可能提示未知发布者或阻止启动，请先确认文件来源和 SHA-256。
+
+**公开版自带 81 件原创装扮，无需额外下载即可运行。** 下图及上方的经典衣橱截图来自本地导入版。若已有权使用 [Kay Zeng 整理的 QQ Show 2000](https://github.com/kayzeng777/qq-show) 格式的完整素材，请在「设置 → 导入本地经典素材」选择同时包含 `assets` 和 `src/data/categories.ts` 的目录，确认后自动重启。两套衣橱分开存档，可在设置中切换回原创版。再次导入会替换本地素材缓存。
+
+Mac 在菜单栏点击星星，或点击 Dock 图标打开衣橱。使用 ⌘Z 撤销、⇧⌘Z 重做。全屏隐藏针对 macOS 原生全屏空间，与 Windows 的前台窗口检测不同。macOS 数据目录为 `~/Library/Application Support/Re-QShow`，Windows 为 `%APPDATA%\Re-QShow`。原创搭配存为 `starter-closet.json`，经典搭配存为 `closet.json`，导入素材缓存为 `library.json`。
 
 ## 界面预览
 
@@ -50,7 +63,20 @@ Re-QShow 是一款可以换装的桌宠。双击人物，给她挑一顶贝雷�
 
 ## 快速开始
 
-### 1. 准备环境
+下载发行包的用户可跳至[操作指南](#操作指南)。源码开发使用 Node.js 24。安装依赖后可直接体验原创衣橱。以下为 macOS 终端命令，Windows 可使用 npm.cmd。
+
+```sh
+git clone https://github.com/aodiliu0324/Re-QShow.git
+cd Re-QShow
+npm ci
+npm start
+```
+
+在目标平台运行 `npm run package` 构建当前架构的公开版本。构建仅复制指定文件，不打包本机导入的素材；离屏检查通过后输出至 `dist/public/`。Mac 需要 Xcode Command Line Tools，Windows 需要 Python 和 .NET Framework 编译器。GitHub Actions 的 Build Re-QShow 工作流会在三台对应架构的主机上分别打包。
+
+### Windows 本地素材构建（可选）
+
+#### 1. 准备环境
 
 以下命令适用于 Windows x64 的 PowerShell。测试环境使用 Git、Node.js 24、Python 3.12 和 Pillow。首次安装 npm 依赖和 Electron 运行时需要联网。
 
@@ -61,7 +87,7 @@ npm.cmd ci
 python -m pip install Pillow
 ```
 
-### 2. 导入本地素材
+#### 2. 导入本地素材
 
 先确认素材目录中同时存在 `assets` 和 `src\data\categories.ts`。下面是兼容目录的示例，导入时选择最外层的 `qq-show-main`。
 
@@ -87,7 +113,7 @@ npm.cmd run import -- "$source"
 
 导入器读取分类表、复制所需图片、计算缩略图范围，并保留前后发配对。来源目录保持不变。导入结果写入 `app/assets/` 和 `app/catalog.json`，这两处已由 Git 忽略。首次导入上述版本时，终端会显示 `1239 items`。
 
-### 3. 启动桌宠
+#### 3. 启动桌宠
 
 ```powershell
 npm.cmd start
@@ -115,7 +141,7 @@ npm.cmd start
 
 **换装规则**　套装会替换上装和下装，单穿上装或下装会卸下套装。完整妆发会替换单独的发型与妆容。没有选中基础单品时会补上默认图层。不同年代的素材有少量尺寸差异，部分组合可能出现轻微错位。
 
-## 构建与测试
+## 构建与测试（Windows 本地素材版）
 
 先退出正在运行的同目录构建版本，再在仓库根目录执行以下命令。
 

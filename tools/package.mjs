@@ -33,7 +33,7 @@ const bin=mac?path.join(app,'Contents/MacOS/Re-QShow'):path.join(built,'Re-QShow
 if(mac){
  run('codesign',['--force','--deep','--sign','-','--timestamp=none',app])
  run('codesign',['--verify','--deep','--strict','--verbose=2',app])
- run('lipo',['-verify_arch',process.arch==='arm64'?'arm64':'x86_64',bin])
+ assert.equal(execFileSync('lipo',['-archs',bin],{encoding:'utf8'}).trim(),process.arch==='arm64'?'arm64':'x86_64')
 }
 const env={...process.env}
 delete env.ELECTRON_RUN_AS_NODE
