@@ -1,22 +1,17 @@
-## Re-QShow 1.0.0
+## Re-QShow 1.0.0 · Windows x64
 
-一个可以换装、收藏搭配、在桌面上陪你的像素伙伴。无需安装开发环境，无需账号。
+[**下载 Re-QShow-1.0.0-win-x64.zip**](https://github.com/aodiliu0324/Re-QShow/releases/download/v1.0.0/Re-QShow-1.0.0-win-x64.zip)
 
-| 你的电脑 | 下载文件 |
-| --- | --- |
-| Mac，Apple 芯片（M 系列） | `Re-QShow-1.0.0-mac-arm64.dmg` |
-| Mac，Intel 处理器 | `Re-QShow-1.0.0-mac-x64.dmg` |
-| Windows 10 / 11 x64 | `Re-QShow-1.0.0-win-x64.zip` |
+### 运行方式
 
-- **Mac**　打开 DMG，将 Re-QShow 拖入「应用程序」后启动。点击菜单栏星星打开菜单，也可以从 Dock 唤回衣橱。Mac 版使用 ad hoc 签名，未取得 Apple Developer ID 签名或公证，系统可能阻止打开。
-- **Windows**　完整解压 ZIP 后运行 Re-QShow.exe。程序未签名，系统可能显示未知发布者提示。
-- **完整性**　可将下载文件的 SHA-256 与同页的 `SHA256SUMS.txt` 比对。若系统提示文件已损坏或来源不明，请暂停安装并核对来源。
-- **使用**　双击人物打开衣橱，单击打招呼。拖动人物调整位置，滚轮缩放。关闭衣橱后可通过菜单栏或托盘退出。
+1. 在 Windows 10 / 11 x64 上完整解压 ZIP，保留同目录文件。
+2. 运行 `Re-QShow.exe`，无需安装 Node.js、Python 或注册账号。程序没有代码签名，Windows 可能显示未知发布者提示。请核对来源和下方的 SHA-256。
+3. 双击人物打开衣橱，单击打招呼。按住拖动，滚轮缩放。关闭衣橱后，右键系统托盘的星星可找回人物或退出。
 
-### 关于素材
+### 装扮与存档
 
-公开版内置 **81 件原创示例装扮**，覆盖 20 类。截图中的经典 QQ 秀素材需自行准备。点击「设置 → 导入本地经典素材」，选择同时包含 `assets` 和 `src/data/categories.ts` 的兼容目录，确认后自动重启。两套衣橱的搭配和收藏分别保存。
+- 内置 20 个分类、81 件原创示例装扮。支持搜索、收藏、随机换装、搭配簿和本地存档。
+- 经典 QQ 秀装扮需自行导入。选择「设置 → 导入本地经典素材」，选中同时包含 `assets` 和 `src/data/categories.ts` 的兼容目录，确认后程序自动重启。两套衣橱分别保存搭配和收藏。
+- 请只导入有权使用的素材。感谢 [Kay Zeng 的 QQ Show 2000](https://github.com/kayzeng777/qq-show) 整理历史素材及分类。原始美术、商标归腾讯或各自权利人所有。详见[版权说明](https://github.com/aodiliu0324/Re-QShow/blob/main/NOTICE.md)。
 
-感谢 [Kay Zeng 的 QQ Show 2000](https://github.com/kayzeng777/qq-show) 整理历史素材和分类。QQ 秀及相关美术、商标归腾讯或各自权利人所有。本项目独立开发，未获官方背书。详见[版权说明](https://github.com/aodiliu0324/Re-QShow/blob/main/NOTICE.md)。
-
-三个安装包在相应系统上通过打包程序的离屏自检。真实鼠标交互、多显示器、开机启动及全屏应用兼容性仍需更多设备验证。欢迎通过 [Issues](https://github.com/aodiliu0324/Re-QShow/issues) 反馈。
+安装包已通过 Windows x64 离屏自检。可在下载目录用 PowerShell 执行 `Get-FileHash .\Re-QShow-1.0.0-win-x64.zip -Algorithm SHA256` 检查文件。

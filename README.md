@@ -4,7 +4,7 @@
 
 **把当年聊天窗口右侧的 QQ 秀，放到今天的桌面上。**
 
-macOS（Apple 芯片 / Intel） · Windows x64 · v1.0.0 · Electron 45 · 本地存档 · 离线换装
+Windows x64 · v1.0.0 · Electron 45 · 本地存档 · 离线换装
 
 [界面预览](#界面预览) · [快速开始](#快速开始) · [操作指南](#操作指南) · [构建与测试](#构建与测试) · [素材与版权](#素材与版权)
 
@@ -24,14 +24,12 @@ Re-QShow 是一款可以换装的桌宠。双击人物，给她挑一顶贝雷�
 | 平台 | 选择文件 | 安装方式 |
 | --- | --- | --- |
 | Windows x64 | `win-x64.zip` | 完整解压后运行 Re-QShow.exe |
-| Apple 芯片 Mac | `mac-arm64.dmg` | 把 Re-QShow 拖至「应用程序」再打开 |
-| Intel Mac | `mac-x64.dmg` | 把 Re-QShow 拖至「应用程序」再打开 |
 
-Mac 可在「关于本机」确认芯片。Mac 包使用 ad hoc 签名，未经 Apple Developer ID 签名或公证。Windows 包未签名。系统可能提示未知发布者或阻止启动，请先确认文件来源和 SHA-256。
+Windows 包未签名，系统可能提示未知发布者。请先确认文件来源，并用 PowerShell 的 `Get-FileHash` 命令核对发布页提供的 SHA-256。
 
 **公开版自带 81 件原创装扮，无需额外下载即可运行。** 经典衣橱截图来自本地导入版。若已有权使用 [Kay Zeng 整理的 QQ Show 2000](https://github.com/kayzeng777/qq-show) 格式的完整素材，请在「设置 → 导入本地经典素材」选择同时包含 `assets` 和 `src/data/categories.ts` 的目录，确认后自动重启。两套衣橱分开存档，可在设置中切换回原创版。再次导入会替换本地素材缓存。
 
-在 Mac 上点击菜单栏星星可打开菜单，点击 Dock 图标可唤回衣橱。使用 ⌘Z 撤销、⇧⌘Z 重做。全屏隐藏针对 macOS 原生全屏空间，与 Windows 的前台窗口检测不同。macOS 数据目录为 `~/Library/Application Support/Re-QShow`，Windows 为 `%APPDATA%\Re-QShow`。原创搭配存为 `starter-closet.json`，经典搭配存为 `closet.json`，导入素材缓存为 `library.json`。
+右键系统托盘的星星可以打开菜单。Windows 数据目录为 `%APPDATA%\Re-QShow`。原创搭配存为 `starter-closet.json`，经典搭配存为 `closet.json`，导入素材缓存为 `library.json`。
 
 ## 界面预览
 
@@ -66,16 +64,16 @@ Mac 可在「关于本机」确认芯片。Mac 包使用 ad hoc 签名，未经 
 
 ## 快速开始
 
-下载发行包的用户可跳至[操作指南](#操作指南)。源码开发使用 Node.js 24。安装依赖后可直接体验原创衣橱。以下为 macOS 终端命令，Windows 可使用 npm.cmd。
+下载发行包的用户可跳至[操作指南](#操作指南)。源码开发使用 Node.js 24。安装依赖后可直接体验原创衣橱。以下命令在 Windows PowerShell 中运行。
 
-```sh
+```powershell
 git clone https://github.com/aodiliu0324/Re-QShow.git
 cd Re-QShow
-npm ci
-npm start
+npm.cmd ci
+npm.cmd start
 ```
 
-在目标平台运行 `npm run package` 构建当前架构的公开版本。构建仅复制指定文件，不打包本机导入的素材；离屏检查通过后输出至 `dist/public/`。Mac 需要 Xcode Command Line Tools，Windows 需要 Python 和 .NET Framework 编译器。GitHub Actions 的 Build Re-QShow 工作流会在三台对应架构的主机上分别打包。
+在 Windows x64 上运行 `npm.cmd run package` 构建公开版本，需安装 Python 和 .NET Framework 编译器。构建仅复制指定文件，不打包本机导入的素材。离屏检查通过后输出 ZIP 至 `dist/public/`。
 
 ### Windows 本地素材构建（可选）
 

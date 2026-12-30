@@ -1,28 +1,12 @@
-name: Build Re-QShow
+name: Build Windows x64
 on:
   workflow_dispatch:
-    inputs:
-      apple_runner:
-        description: Apple Silicon host
-        type: choice
-        options: [macos-26, macos-15]
-        default: macos-26
 permissions:
   contents: read
 jobs:
   package:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: windows-latest
-            arch: x64
-          - os: ${{ inputs.apple_runner }}
-            arch: arm64
-          - os: macos-15-intel
-            arch: x64
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 18
+    runs-on: windows-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,40 +14,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node -e "require('node:assert').equal(process.arch,'${{ matrix.arch }}')"
       - run: npm ci --no-audit --no-fund
       - run: npm test
       - run: npm run package
       - uses: actions/upload-artifact@v4
         with:
-          name: package-${{ matrix.os }}
-          path: dist/public/*
+          name: package-windows-latest
+          path: dist/public/*-win-x64.zip
           if-no-files-found: error
           compression-level: 0
           retention-days: 3
-  draft:
-    needs: package
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/download-artifact@v4
-        with:
-          path: packages
-          merge-multiple: true
-      - name: Verify filenames and create a draft
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -eu
-          V=$(node -p 'require("./package.json").version')
-          cd packages
-          for target in win-x64.zip mac-arm64.dmg mac-x64.dmg; do
-            test -s "Re-QShow-$V-$target"
-          done
-          sha256sum *.dmg *.zip > SHA256SUMS.txt
-          gh release create "v$V" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --title "Re-QShow $V · Windows & macOS" --notes-file ../RELEASE.md *.zip *.dmg SHA256SUMS.txt
