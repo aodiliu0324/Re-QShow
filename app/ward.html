@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; connect-src 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script defer src="model.js"></script>
+<script defer src="shared.js"></script>
+<title>Re-QShow · 经典 QQ 秀</title>
+<link rel="stylesheet" href="ward.css">
+<script defer src="ward.js"></script>
+</head>
+<body>
+<header><img src="star.ico">Re-QShow <span>·</span> 经典 QQ 秀 <div class="chrome"><button id="min" title="最小化">─</button><button id="close" title="关闭衣橱，保留桌宠">×</button></div></header>
+<nav>
+  <button id="all" class="on">我的衣橱</button>
+  <button id="favs">收藏夹</button>
+  <button id="sets">搭配簿</button>
+  <button id="settings">设置</button>
+</nav>
+<main>
+  <aside>
+    <div class="caption"><b>换装预览</b><span id="status">我在线上</span></div>
+    <div class="stage">
+      <div class="glow"></div>
+      <div class="stars">✧　　 ✦<br>　✧<br><br>✦<br><br>　✧<br><br>✦</div>
+      <div class="stars right">✦<br>　✧<br><br>✧<br><br>　✦<br><br>✧</div>
+      <div class="podium"></div>
+      <div id="preview" class="layers"></div>
+    </div>
+    <div class="tools"><button id="undo" title="撤销">↶</button><button id="random">随机换装</button><button id="clear" title="恢复桌面装扮">还原</button><button id="redo" title="重做">↷</button></div>
+    <div class="actions"><button id="keep">存搭配</button><button id="apply" class="primary">应用到桌面</button></div>
+  </aside>
+  <section>
+    <div class="bar"><div id="groups"></div><label><input type="search" id="search" placeholder="搜索全部装扮" maxlength="30"></label></div>
+    <div id="cats"></div>
+    <div id="grid"></div>
+    <div id="pager"><span id="count"></span><button id="prev" title="上一页">◀</button><span id="pages"></span><button id="next" title="下一页">▶</button></div>
+  </section>
+</main>
+<footer><span id="hint">双击桌宠换装，右键打开菜单</span><button id="version" title="关于 Re-QShow 与素材版权">Re-QShow 1.0 · 关于</button></footer>
+<dialog id="dialog"><form id="form">
+  <div id="title"></div><div id="fields"></div>
+  <div id="buttons"><button type="button" id="cancel">取消</button><button class="primary" id="ok">确定</button></div>
+</form></dialog>
+<div id="toast" hidden></div>
+</body>
+</html>

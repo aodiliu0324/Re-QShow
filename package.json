@@ -1,0 +1,24 @@
+{
+  "name": "re-qshow",
+  "productName": "Re-QShow",
+  "version": "1.0.0",
+  "description": "经典 QQ 秀桌宠 · 本地衣橱",
+  "private": true,
+  "main": "app/main.cjs",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "build": "node tools/verify.cjs && python tools/build.py",
+    "start": "node tools/run.cjs",
+    "import": "python tools/import.py",
+    "prestart": "node tools/verify.cjs",
+    "check": "node tools/run.cjs --check"
+  },
+  "devDependencies": {
+    "electron": "45.0.0"
+  },
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aodiliu0324/Re-QShow.git"
+  }
+}

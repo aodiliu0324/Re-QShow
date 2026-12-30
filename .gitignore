@@ -1,0 +1,19 @@
+# Local resources and generated data (see NOTICE.md)
+/app/assets/
+/app/catalog.json
+/app/fullscreen.exe
+node_modules/
+dist/
+.cache/
+check/
+*.log
+*.lnk
+*.zip
+*.exe
+*.bak
+closet.json
+.env
+.env.*
+__pycache__/
+Thumbs.db
+.DS_Store

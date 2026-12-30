@@ -1,0 +1,17 @@
+*{box-sizing:border-box;user-select:none;pointer-events:none}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
+html{pointer-events:auto;cursor:pointer}
+#body{position:absolute;inset:60px 0 0;transform-origin:50% 85%}
+#figure,#figure img,#hearts{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#bubble{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:linear-gradient(white,#f1faff);max-width:96%;width:max-content;border:1px solid #5794d3;box-shadow:0 2px 3px #07549e30,inset 0 0 0 2px white;padding:8px 11px;font:13px/18px "Microsoft YaHei";text-align:center;color:#21528b;border-radius:13px;z-index:3;animation:pop .2s ease-out}
+#bubble:after{content:"";background:#f1faff;position:absolute;bottom:-6px;left:48%;width:10px;height:10px;border:solid #5794d3;border-width:0 1px 1px 0;transform:rotate(45deg)}
+#body.hop{animation:hop .52s ease}
+#body.drag{transform-origin:50% 30%;animation:swing .74s ease-in-out infinite alternate}
+#body.drop{animation:land .39s ease-out}
+#hearts i{position:absolute;color:#ff6b9f;text-shadow:-1px 0 white,0 1px white,1px 0 white,0 -1px white;font: bold 19px Arial;animation:float 1.1s ease-out both}
+#hearts i:nth-child(even){color:#ffd223;font-size:15px}
+@keyframes hop{20%{transform:translateY(3px)}50%{transform:translateY(-20px) rotate(-4deg)}85%{transform:translateY(1px) rotate(2deg)}}
+@keyframes swing{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes land{0%{transform:translateY(-10px) rotate(-3deg)}30%{transform:translateY(5px) rotate(2deg)}65%{transform:translateY(-3px)}}
+@keyframes pop{from{opacity:.3;transform:translate(-50%,6px)}}
+@keyframes float{0%{opacity:0;transform:translate(0,0) scale(.3)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-65px) rotate(-18deg)}}
