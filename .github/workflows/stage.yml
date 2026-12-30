@@ -1,0 +1,44 @@
+name: Stage verified builds when one runner pool is unavailable
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: Run ID of the manual package workflow
+        required: true
+        type: string
+permissions:
+  actions: read
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check source, collect tested packages and prepare a draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.run }}
+        run: |
+          set -eu
+          [[ "$RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" > run.json
+          jq -e '.event=="workflow_dispatch" and .head_branch=="main" and .path==".github/workflows/package.yml"' run.json
+          sha=$(jq -r .head_sha run.json)
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs" > jobs.json
+          mkdir packages
+          for os in windows-latest macos-15-intel; do
+            jq -e --arg job "package ($os, x64)" '.jobs[] | select(.name==$job and .conclusion=="success")' jobs.json
+            gh run download "$RUN" -n "package-$os" -D packages
+          done
+          V=$(node -p 'require("./package.json").version')
+          sed -e '/^| Mac，Apple/d' -e 's/三个安装包/两个安装包/' RELEASE.md > notes.md
+          echo '' >> notes.md
+          echo '**Apple 芯片版仍在等待构建，本次 Mac 下载仅提供 Intel x64。**' >> notes.md
+          cd packages
+          test -s "Re-QShow-$V-win-x64.zip"
+          test -s "Re-QShow-$V-mac-x64.dmg"
+          sha256sum *.dmg *.zip > SHA256SUMS.txt
+          gh release create "v$V" --repo "$GITHUB_REPOSITORY" --target "$sha" --draft --title "Re-QShow $V · Windows & Intel Mac" --notes-file ../notes.md *.zip *.dmg SHA256SUMS.txt
